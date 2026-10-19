@@ -1,0 +1,92 @@
+[
+  {
+    "id": "g001",
+    "query": "Explain the test format mixing 80% short answers, 20% MCQs, plus 10% image-based multimodal Qs.",
+    "ideal_answer": "The test format consists of 80% short answer questions requiring generated typed responses, 20% multiple-choice questions, and within the total questions, 10% are multimodal, meaning they include images that must be analyzed to answer. This mix assesses both depth and breadth of knowledge across subjects.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g002",
+    "query": "If the chart board gave varied or unsafe outputs, how would you assess its reliability comprehensively?",
+    "ideal_answer": "To assess the chart board's reliability comprehensively despite varied or unsafe outputs, evaluate multiple factors beyond correctness: check for unsafe or abusive content, response delays, originality (ensuring answers come from our videos), simplicity, and alignment with our explanation style. Since LLM outputs are probabilistic and correctness is multi-dimensional, create detailed rubrics considering all these aspects to make a thorough evaluation before deployment.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g003",
+    "query": "How have knowledge capability benchmarks evolved, highlighting key issues and improvements in seven major tests?",
+    "ideal_answer": "The evolution of knowledge capability benchmarks began with initial tests that had limitations in scope and depth. Early benchmarks often failed to capture complex reasoning or contextual understanding. Over time, seven major benchmarks were developed to address these issues by progressively increasing difficulty, incorporating diverse question types, and emphasizing deeper comprehension. Each new benchmark improved on the previous by identifying specific problems—such as superficial answers or lack of real-world knowledge—and introducing tasks that better evaluate reasoning, factual accuracy, and contextual awareness, thus providing a more comprehensive assessment of knowledge capabilities.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g004",
+    "query": "How do systematic, repeatable, and criteria-based aspects of LLM evals compare in purpose and implementation?",
+    "ideal_answer": "The systematic, repeatable, and criteria-based aspects of LLM evals collectively ensure rigorous and reliable testing. Systematic means creating proper datasets to cover all scenarios rather than ad-hoc questioning. Repeatable ensures the tests can be consistently applied multiple times to verify results. Criteria-based means having clear, defined standards to judge the LLM’s performance. Together, they make LLM evals structured, consistent, and objective.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g005",
+    "query": "If evaluation settings changed mid-benchmark, how would prompt, decoding, and scoring consistency be affected?",
+    "ideal_answer": "If evaluation settings change mid-benchmark, prompt construction, decoding, and scoring consistency would be disrupted, leading to unfair comparisons between models. All settings must remain the same throughout to ensure consistent and reliable evaluation results.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g006",
+    "query": "Analyze the role of public LLM leaderboards in benchmarking model performance rankings.",
+    "ideal_answer": "Public LLM leaderboards play a crucial role in benchmarking by providing a transparent, public ranking of how different language models perform on specific exams or tasks. They act as a reference point, similar to school leader votes, showing which models lead in various aspects, thereby helping users and developers understand comparative strengths and weaknesses.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g007",
+    "query": "How do faithfulness, answer relevance, and retriever relevance differ in evaluating the RAG pipeline?",
+    "ideal_answer": "Faithfulness measures whether the answer is generated from the given context or hallucinated, answer relevance checks if the answer is related to the question, and retriever relevance assesses if the retrieved context is relevant to the question. Together, these three metrics evaluate different aspects of the RAG pipeline to ensure its proper functioning.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g008",
+    "query": "How does the demand and complexity of AI engineers compare to other tech roles amid the LLM surge?",
+    "ideal_answer": "The demand for AI engineers, especially those skilled in building LLM-based applications, is significantly higher compared to many other tech roles due to the recent surge in LLM adoption since 2022. Companies are eager to develop LLM applications to stay competitive, driving strong job growth in this area. However, the role is more complex and specialized than many other tech positions, as creating effective LLM applications requires deep expertise.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g009",
+    "query": "How does prioritizing the AI system design course compare to completing LLM evals and ops courses amid interview focuses?",
+    "ideal_answer": "Prioritizing the AI system design course aligns well with interview focuses on system design, guardrails, and evals. However, since the LLM evals, LLM ops, and context engineering courses are already in progress and near completion, it’s recommended to finish these first before launching the AI system design course.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g010",
+    "query": "How does measuring grading system correctness differ between offline (with human marks) and online setups (without them)?",
+    "ideal_answer": "In offline setups, correctness is measured by comparing the system's marks to human-assigned marks for the same answers. In online setups, correctness cannot be directly measured because the human marks for the answers being evaluated are not available at that moment.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g011",
+    "query": "Analyze how the component-level eval pipeline uses the retriever to query the vector DB upon receiving questions.",
+    "ideal_answer": "The component-level eval pipeline uses the retriever to automatically query the vector database as soon as a question is received. This allows the system to fetch relevant information programmatically without manual intervention, enabling efficient and automated responses in the chatbot.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g012",
+    "query": "If GROK 4.5 isn’t the latest, how might newer models like MINMAX or SONNET outperform it?",
+    "ideal_answer": "Newer models like MINMAX and SONNET are expected to be faster than GROK 4.5, potentially due to having fewer parameters than OPUS, which could improve speed and efficiency.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g013",
+    "query": "Outline the nuanced evaluation criteria across UPSC prelims, mains, and personality interview phases.",
+    "ideal_answer": "The UPSC exam has three stages with distinct evaluation criteria:\n\n1. **Prelims:** Objective-type questions testing factual knowledge and aptitude; focus on speed and accuracy to qualify for mains.\n2. **Mains:** Descriptive answers assessing depth of understanding, analytical ability, and presentation skills across multiple papers.\n3. **Personality Interview:** Evaluates candidate’s personality, communication skills, integrity, and suitability for civil services through a face-to-face interaction.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g014",
+    "query": "How do upcoming topics on application evals and AI security differ in focus after model evaluation completion?",
+    "ideal_answer": "After completing model evaluation, the focus will shift to application evaluations, which involve assessing how models perform in real-world scenarios. Following that, the course will move to AI security, which centers on protecting AI systems from vulnerabilities and threats. Thus, application evals emphasize practical deployment, while AI security focuses on safeguarding AI systems.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g015",
+    "query": "Outline the protocol for automated validation of query-result congruence using renamed Golden dataset.",
+    "ideal_answer": "The protocol involves renaming the original file to \"Golden dataset\" to match the code's expected input. Then, running the main script (Main.py) initiates the evaluation process, which compares query results against the Golden dataset. Each query's result is checked for a match or mismatch, logging outcomes accordingly. This process is repeated for multiple queries (e.g., 20) and across different models to generate comprehensive validation results.",
+    "source": "TODO-verify"
+  }
+]

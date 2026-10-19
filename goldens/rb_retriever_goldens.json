@@ -1,0 +1,167 @@
+[
+  {
+    "id": "Q01",
+    "question": "Why is evaluating an LLM-based application harder than testing traditional software?",
+    "expected_output": "Traditional software is deterministic: the same input always gives the same output. LLM applications are probabilistic, so the same question can produce different answers that may all be valid. There is also no simple correctness check. An answer has to be judged on several aspects, such as whether it is grounded in the retrieved documents, whether it is safe, and what its tone, latency and token cost are. That is why LLM apps need well-defined criteria or rubrics, not simple pass/fail test cases.",
+    "session": "Session 1",
+    "source_file": "YT Sandbox   LLM Evals Session 1.vtt",
+    "reference_context": [
+      "Software is always deterministic. Whereas LLMs and LLM based applications. They are probabilistic.",
+      "There is no simple correctness check here. You check the answer from multiple aspects."
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "What exactly are LLM evals? Are they just metrics like accuracy or precision?",
+    "expected_output": "LLM evals are systematic, repeatable tests that judge an LLM or an LLM-powered system against clear criteria. Systematic means a proper dataset that covers edge cases, not a few ad-hoc prompts. Repeatable means you can rerun the same tests after changing the prompt, model, retriever or chunking and compare versions. They are not just metrics. An eval is the whole testing setup: what you test, the criteria, the dataset, when you test (offline or in production) and the tools you use.",
+    "session": "Session 1",
+    "source_file": "YT Sandbox   LLM Evals Session 1.vtt",
+    "reference_context": [
+      "LLM evals are systematic repeatable tests. Used to judge an LLM or LLM powered system against a clear criteria.",
+      "LLM eval means not just metrics. LLM evals means the entire testing setup."
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "How do I evaluate the retriever in a RAG system, and what is recall@K?",
+    "expected_output": "Treat the retriever as a component and evaluate it programmatically against a golden dataset. A domain expert writes realistic questions (including edge cases) and labels which document IDs actually contain each answer. Recall@K asks: of all the correct documents, how many did the retriever return in its top K results? For example, if documents 101 and 103 are relevant and only 101 is in the top 5, recall@5 is 50%. You compute it for each question and average it across the dataset. You can improve it with a better embedding model, query expansion, a higher K or re-ranking.",
+    "session": "Session 2",
+    "source_file": "YT Sandbox   LLM Evals Session 2.vtt",
+    "reference_context": [
+      "out of all the correct items that exist how many did the system retrieve in its top K results",
+      "you can improve your embedding model maybe your embedding model is not able to capture semantic meaning"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "What is LLM-as-a-judge, and how do I know my LLM judge is grading correctly?",
+    "expected_output": "LLM-as-a-judge uses an LLM to grade outputs that are too nuanced to check with code and too expensive to grade by humans at scale. It sits between programmatic and human evaluation. In the UPSC answer-grading example, an expert defines a rubric for each question and grades 50-100 answers to build a human-scored golden dataset. The LLM then grades the same answers using the same rubric. You validate the judge by measuring the mean absolute error (MAE) between LLM and human scores. You then tune the model, prompt or rubric to bring that error close to zero.",
+    "session": "Session 2",
+    "source_file": "YT Sandbox   LLM Evals Session 2.vtt",
+    "reference_context": [
+      "if my platform evaluates papers exactly as a human expert does then I will agree that my platform is successful",
+      "it means on an average my LLM while evaluating answers is deviating from human"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "What is the difference between offline and online evals, and why do I need both?",
+    "expected_output": "Offline evals are eval pipelines you run before deployment on a fixed golden dataset with an answer key. They are used for release gating, comparing versions and regression testing. Online evals run after deployment on live production traffic as real users use the system, without a golden dataset. The two complement each other: offline evals tell you whether the application is correct, and online evals tell you whether it keeps behaving normally in production.",
+    "session": "Session 3",
+    "source_file": "YT Sandbox   LLM Evals Session 3.vtt",
+    "reference_context": [
+      "if you apply any eval pipeline on your LLM application before deploying it, then we call it offline eval",
+      "Online eval is evaluating your system, On live production traffic, After deployment, As real users interact with it"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "What problems show up in production that offline evals cannot catch, and what is drift?",
+    "expected_output": "Production brings three kinds of risk. First, unanticipated inputs that were never in the golden dataset, such as mixed-language queries, ambiguous questions or prompt injections. Second, emergent or systemic failures that only appear at scale, such as latency spikes under heavy concurrent load or a subtle bias visible only across thousands of conversations. Third, drift: documents, prices, policies and user behaviour change over time, so the golden dataset and eval setup become obsolete. Offline evals can keep passing while users are unhappy.",
+    "session": "Session 3",
+    "source_file": "YT Sandbox   LLM Evals Session 3.vtt",
+    "reference_context": [
+      "A subtle bias that only becomes visible across thousands of conversations",
+      "the eval setup has become kind of obsolete because of the drift that is happening"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "What exactly is an LLM benchmark and what are its components?",
+    "expected_output": "A benchmark is a standardized test that measures a particular model capability. It has four components. The dataset/task holds the questions and answer keys, e.g. GSM8K's grade-school math problems. The run configuration sets zero-shot or few-shot prompting, chain of thought, temperature, max tokens, pass@1/pass@k/maj@k, and whether tools are allowed. Scoring extracts the answer and compares it by exact match or with an LLM judge. Aggregation combines per-question scores into an overall score. In practice you run benchmarks with an eval harness library such as LM Evaluation Harness, Inspect or HELM.",
+    "session": "Session 4",
+    "source_file": "YT Sandbox   LLM Evals Session 4.vtt",
+    "reference_context": [
+      "a benchmark is basically a standardized test used to measure a particular model capability",
+      "first thing is a data set slash task second is run config or run configuration third is scoring and fourth is aggregation"
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "Why can LLM benchmark scores be misleading?",
+    "expected_output": "There are four main issues. Contamination: public benchmark questions leak into training data, so the model may have memorized the answers instead of reasoning. Saturation: once all models score around 90-95%, the benchmark can no longer tell them apart. Configuration gaming: labs run their own model under the most favourable settings and rivals under default settings. Aggregation: averaging across subjects can hide weak areas. So treat self-reported numbers with caution and rely on third-party evaluators and your own custom evals.",
+    "session": "Session 4",
+    "source_file": "YT Sandbox   LLM Evals Session 4.vtt",
+    "reference_context": [
+      "there is no guarantee that he is thinking or he has memorized",
+      "they will give their model the most favorable conditions and the rival model the default conditions"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "What is the typical lifecycle of an LLM benchmark, and why do benchmarks become saturated?",
+    "expected_output": "When a benchmark is new, it is hard: LLMs score low and humans score well. Over time, newer models improve, partly through real capability gains and partly through contamination, because the public questions end up in the next generation's training data. Eventually all frontier models cluster around the same high score. At that point the benchmark can no longer tell models apart, so it is considered saturated and retired. MMLU is an example.",
+    "session": "Session 5",
+    "source_file": "YT Sandbox   LLM Evals Session 5.vtt",
+    "reference_context": [
+      "these questions gradually become part of the training data for the next generation LLMs so basically contamination occurs",
+      "all the frontier models start clustering around the same score you are not able to discriminate which model is better"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "What did the TruthfulQA benchmark reveal about model size and truthfulness?",
+    "expected_output": "TruthfulQA used 817 adversarial questions built around common human misconceptions, such as the belief that cracking your knuckles causes arthritis. Its surprising finding was that larger models were often less truthful. They had absorbed more misconceptions from internet training data and repeated them confidently. This showed that more capability does not automatically mean better alignment, and it pushed further work on alignment techniques such as RLHF.",
+    "session": "Session 5",
+    "source_file": "YT Sandbox   LLM Evals Session 5.vtt",
+    "reference_context": [
+      "larger models were often less truthfull basically larger models are presenting misconceptions at a higher level",
+      "capability and truthfullness are inversely proportional this was the most interesting finding of this benchmark"
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "What is GPQA, how does it differ from MMLU, and what are its limitations?",
+    "expected_output": "GPQA (Google-Proof Q&A) tests depth of knowledge rather than MMLU's breadth. It uses very hard, PhD-level questions in physics, chemistry and biology. Each question was validated by two domain experts, and non-experts with Google access could not solve them. It has four main limitations. The commonly reported Diamond subset has only 198 questions, so confidence in its scores is low. It covers only three science domains. It scores only the final multiple-choice answer. Contamination is increasing.",
+    "session": "Session 6",
+    "source_file": "YT Sandbox   LLM Evals Session 6.vtt",
+    "reference_context": [
+      "every question that was put in this data set was validated by 2 domain experts",
+      "the more the questions decrease the less your confidence on the result decreases"
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "How does SimpleQA measure calibration, and why does that matter for hallucinations?",
+    "expected_output": "SimpleQA asks short fact-seeking questions without answer options, so the model has to produce the answer itself. An LLM grader labels each response as correct, incorrect or not attempted. The 'not attempted' category shows whether the model knows what it doesn't know and declines to answer instead of hallucinating. The goal is to answer as many questions correctly as possible while not attempting the ones the model is unsure about. It reports overall correct, correct-given-attempted and an F-score.",
+    "session": "Session 6",
+    "source_file": "YT Sandbox   LLM Evals Session 6.vtt",
+    "reference_context": [
+      "we measure is it correct or is it incorrect or the model said pass, I don't want to answer",
+      "get as many questions correct as possible while not attempting the ones you are not confident about"
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "How do I estimate the monthly cost of using an LLM API, and how can prompt caching reduce it?",
+    "expected_output": "Providers charge per token, with separate input and output rates, and output tokens cost more. Estimate input and output tokens per request and multiply by the rates to get cost per query. Then multiply by queries per day and by 30, and compare the result with your budget. If a large part of the prompt is identical across requests, such as the system prompt and the database schema, prompt caching lets you pay a one-time cache-write cost and then much cheaper rates on cache hits. Caching helps much less in RAG, where the retrieved context changes on every query.",
+    "session": "Session 7",
+    "source_file": "YT Sandbox   LLM Evals Session 7.vtt",
+    "reference_context": [
+      "Obviously output tokens Are more costly than input tokens",
+      "It is possible that the prompt That you are sending to LLM In that A lot of component of the prompt Is the same Across multiple queries"
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "How do I evaluate whether an LLM-generated SQL query is correct in a text-to-SQL eval?",
+    "expected_output": "Build a representative golden dataset of questions, each with a SQL query written and validated by an analyst. Do not compare the generated SQL with the golden SQL as strings, because many different queries can produce the same result. Instead, run both queries against the database and compare the result tables. Check that row counts match, normalize values (e.g. 2 vs 2.0), and sort rows unless order matters. The model's accuracy across the golden questions is its score.",
+    "session": "Session 7",
+    "source_file": "YT Sandbox   LLM Evals Session 7.vtt",
+    "reference_context": [
+      "No, because for a single result Multiple queries can be written Achieving a single result Through multiple queries Is possible",
+      "You compare these two tables That are they both Same? If they are both same Then it means that Your generated query is correct"
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "What is the RAG triad and what does each metric measure?",
+    "expected_output": "The RAG triad is a set of three metrics for evaluating the connected RAG pipeline, based on the three pairings of question, retrieved context and answer. Context relevance (question vs context) checks whether the retrieved context is relevant to the question. Faithfulness (answer vs context) checks whether the answer is grounded in the context rather than hallucinated. Answer relevance (answer vs question) checks whether the answer actually addresses the question.",
+    "session": "Session 8",
+    "source_file": "YT Sandbox   LLM Evals Session 8.vtt",
+    "reference_context": [
+      "for question and context a metric exists which we call context relevance",
+      "second is answer and context we call this faithfulness"
+    ]
+  }
+]
